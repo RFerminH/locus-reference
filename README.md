@@ -1,6 +1,6 @@
 # locus-reference
 
-Working demonstrators of the [LOCUS Architecture](https://github.com/RFerminH/LOCUS-Architecture). Start with the [Public Overview](https://doi.org/10.5281/zenodo.21518833) for the architecture itself.
+Working demonstrators of the [LOCUS Architecture](https://github.com/RFerminH/LOCUS-Architecture). Start with the [Public Overview](https://doi.org/10.5281/zenodo.21518832) for the architecture itself.
 
 ## Current demonstrator: clinical second opinion
 
