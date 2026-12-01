@@ -38,4 +38,4 @@ python -m pytest
 
 ## Author
 
-Rafael Fermín Hernández de Madrid· [ORCID 0009-0007-1831-8294](https://orcid.org/0009-0007-1831-8294)
+Rafael Fermín Hernández de Madrid · [ORCID 0009-0007-1831-8294](https://orcid.org/0009-0007-1831-8294)
