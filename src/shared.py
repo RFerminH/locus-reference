@@ -2,6 +2,9 @@ from pydantic import BaseModel, Field, model_validator
 from enum import Enum
 
 
+MODEL = "gemini-3.6-flash"
+
+
 AFFIRMATIVE_RESPONSES = ["yes", "y", "ye", "yea", "yeah", "yep", "yup", "aye", "ok", "okay", "k", "sure", "correct", "confirm", "confirmed", "affirmative"]
 
 

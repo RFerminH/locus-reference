@@ -1,6 +1,6 @@
 import time
 from google.genai import types
-from shared import SafetyScreening, SafetyScreeningResult
+from shared import MODEL, SafetyScreening, SafetyScreeningResult
 
 
 def run_safety_screening(evidence_packet, client):
@@ -25,7 +25,7 @@ def run_safety_screening(evidence_packet, client):
     for attempt in range(3):
         try:
             response = client.models.generate_content(
-                model="gemini-3.6-flash",
+                model=MODEL,
                 contents=evidence_packet,
                 config=screening_config,
             )

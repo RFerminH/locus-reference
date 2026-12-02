@@ -1,5 +1,6 @@
 from evidentiary_return import get_potentia_response
 from session_record import record
+from shared import call_with_standby
 from clinical_pipeline import show_formulation, show_reasoning
 
 
@@ -14,9 +15,7 @@ def run_break_glass(client, session):
         return "cancelled"
     record(session, "human_input", "evidence_entered", text=raw_evidence)
 
-    print("\nPotentia [Formulator] is proposing its own formulation from the evidence...")
-
-    potentia_response = get_potentia_response(raw_evidence, client)
+    potentia_response = call_with_standby(get_potentia_response, raw_evidence, client)
 
     if potentia_response is None:
         record(session, "runtime", "potentia_response_unavailable")

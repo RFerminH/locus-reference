@@ -1,6 +1,6 @@
 import time
 from google.genai import types
-from shared import EvidentiaryAnalysis
+from shared import MODEL, EvidentiaryAnalysis
 
 
 EVIDENTIARY_SYSTEM_INSTRUCTION = (
@@ -181,7 +181,7 @@ EVIDENTIARY_SYSTEM_INSTRUCTION = (
 )
 
 
-def get_evidentiary_analysis(evidence_packet, potestas_response, potentia_response, client, model="gemini-3.6-flash", thinking_level=None):
+def get_evidentiary_analysis(evidence_packet, potestas_response, potentia_response, client, model=MODEL, thinking_level=None):
     thinking = None
     if thinking_level is not None:
         thinking = types.ThinkingConfig(thinking_level=thinking_level)

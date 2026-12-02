@@ -68,6 +68,6 @@ def record(session, category, event, **data):
 
 if __name__ == "__main__":
     session = start_session()
-    saved = record(session, "human_input", "evidence_received", mode="2", text="Example evidence.")
+    saved = record(session, "human_input", "evidence_entered", mode="2", text="Example evidence.")
     record(session, "human_input", "formulation_confirmed", formulation="Example formulation")
     print("Saved: " + str(saved) + " | " + session["path"])

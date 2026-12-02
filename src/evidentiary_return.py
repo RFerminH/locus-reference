@@ -1,6 +1,6 @@
 import time
 from google.genai import types
-from shared import PotentiaResponse, MatchingOutcome
+from shared import MODEL, PotentiaResponse, MatchingOutcome
 
 def get_potentia_response(evidence_packet, client):
     potentia_config = types.GenerateContentConfig(
@@ -21,7 +21,7 @@ def get_potentia_response(evidence_packet, client):
     for attempt in range(3):
         try:
             response = client.models.generate_content(
-                model="gemini-3.6-flash",
+                model=MODEL,
                 contents=evidence_packet,
                 config=potentia_config,
             )
@@ -72,7 +72,7 @@ def match_formulations(formulation_a, formulation_b, client):
     for attempt in range(3):
         try:                 
             response=client.models.generate_content(
-                model="gemini-3.6-flash",
+                model=MODEL,
                 contents=f"Formulation A: {formulation_a}\nFormulation B: {formulation_b}",
                 config=match_config,
             )
