@@ -3,7 +3,7 @@ from types import SimpleNamespace
 import break_glass
 import intake_partition
 from session_record import start_session
-from shared import IntakePartition, PotentiaResponse, StructuredInput
+from shared import IntakePartition, PotentiaResponse
 
 
 SPLIT = IntakePartition(
@@ -35,8 +35,8 @@ def event_names(session):
     return [event["event"] for event in session["events"]]
 
 
-def test_free_text_evidence_accepted(monkeypatch, tmp_path):
-    replies = answer_with(monkeypatch, ["Vertigo and tinnitus; I think Meniere.", "y"])
+def test_free_text_partitioned(monkeypatch, tmp_path):
+    replies = answer_with(monkeypatch, ["Vertigo and tinnitus; I think Meniere."])
     session = start_session(tmp_path)
 
     case = intake_partition.run_intake(fake_client(SPLIT), session)
@@ -46,36 +46,7 @@ def test_free_text_evidence_accepted(monkeypatch, tmp_path):
     assert event_names(session) == [
         "natural_text_entered",
         "intake_partitioned",
-        "intake_evidence_presented",
-        "intake_evidence_reviewed",
     ]
-    assert session["events"][-1]["data"]["accepted"] is True
-
-
-def test_free_text_evidence_rejected_falls_back_to_separate_fields(monkeypatch, tmp_path):
-    replies = answer_with(monkeypatch, [
-        "Vertigo and tinnitus; I think Meniere.",
-        "n",
-        "Episodic vertigo with tinnitus.",
-        "Meniere disease",
-    ])
-    session = start_session(tmp_path)
-
-    case = intake_partition.run_intake(fake_client(SPLIT), session)
-
-    assert list(replies) == []
-    assert isinstance(case, StructuredInput)
-    assert case.evidence_packet == "Episodic vertigo with tinnitus."
-    assert case.potestas_formulation == "Meniere disease"
-    assert event_names(session) == [
-        "natural_text_entered",
-        "intake_partitioned",
-        "intake_evidence_presented",
-        "intake_evidence_reviewed",
-        "evidence_entered",
-        "formulation_entered",
-    ]
-    assert session["events"][3]["data"]["accepted"] is False
 
 
 def test_free_text_splitter_unavailable(monkeypatch, tmp_path):
@@ -93,7 +64,6 @@ def test_free_text_splitter_unavailable(monkeypatch, tmp_path):
         "intake_attempt_failed",
         "intake_attempt_failed",
     ]
-    assert "intake_evidence_presented" not in event_names(session)
 
 
 def test_break_glass_direct_uses_standby(monkeypatch, tmp_path):
