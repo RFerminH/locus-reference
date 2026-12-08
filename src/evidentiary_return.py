@@ -1,6 +1,6 @@
 import time
 from google.genai import types
-from shared import MODEL, PotentiaResponse, MatchingOutcome
+from shared import MODEL, TEMPERATURE, PotentiaResponse, MatchingOutcome
 
 def get_potentia_response(evidence_packet, client):
     potentia_config = types.GenerateContentConfig(
@@ -13,7 +13,7 @@ def get_potentia_response(evidence_packet, client):
             "Do not introduce clinical findings that were not present in the evidence. "
             "Write the formulation, reasoning and differential in the language of the evidence."        
         ),
-        temperature=0.2,
+        temperature=TEMPERATURE,
         response_mime_type="application/json",
         response_schema=PotentiaResponse,
     )
@@ -64,7 +64,7 @@ def match_formulations(formulation_a, formulation_b, client):
                 "Classify only the diagnostic relationship between the two formulations."
         ),
 
-        temperature=0.2,
+        temperature=TEMPERATURE,
         response_mime_type="application/json",
         response_schema=MatchingOutcome,
     )

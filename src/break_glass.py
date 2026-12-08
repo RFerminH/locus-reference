@@ -1,6 +1,6 @@
 from evidentiary_return import get_potentia_response
 from session_record import record
-from shared import call_with_standby
+from shared import call_with_standby, MODEL, TEMPERATURE
 from clinical_pipeline import show_formulation, show_reasoning
 
 
@@ -22,7 +22,7 @@ def run_break_glass(client, session):
         print("Potentia is unavailable. Continue with your own clinical judgment.")
         return "failed"
 
-    record(session, "delegated_result", "potentia_response_obtained", potentia_formulation=potentia_response.potentia_formulation, rationale=potentia_response.rationale, differential=potentia_response.differential)
+    record(session, "delegated_result", "potentia_response_obtained", model=MODEL, temperature=TEMPERATURE, potentia_formulation=potentia_response.potentia_formulation, rationale=potentia_response.rationale, differential=potentia_response.differential)
     show_formulation(session, potentia_response)
     show_reasoning(session, potentia_response)
     return "break_glass_return"

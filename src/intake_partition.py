@@ -1,6 +1,6 @@
 import time
 from google.genai import types
-from shared import MODEL, IntakePartition
+from shared import MODEL, TEMPERATURE, IntakePartition
 from session_record import record
 
 
@@ -15,7 +15,7 @@ def run_intake(client, session):
 
     config = types.GenerateContentConfig(
         system_instruction="You are a deterministic splitter of inputs that identifies and isolates, when present, subjective diagnostic inferences from case evidence and causal data (including inferences on causation). Clinical observations directly stated as facts (e.g. 'wounds consistent with X') are case evidence, not inference, even if they involve comparison to a known pattern. Only formulations attributable to the clinician performing the assessment count as potestas_formulation. Statements reporting a third party's belief or opinion (including the patient's own) belong to evidence_packet, as observed/reported data. Preserve the original wording and language of the input. Outputs in JSON",
-        temperature=0.2,
+        temperature=TEMPERATURE,
         response_mime_type="application/json",
         response_schema=IntakePartition,
     )
@@ -34,7 +34,7 @@ def run_intake(client, session):
             if partition is None:
                 raise ValueError("Intake returned no parsed partition.")
 
-            record(session, "delegated_result", "intake_partitioned", evidence_packet=partition.evidence_packet, potestas_formulation=partition.potestas_formulation)
+            record(session, "delegated_result", "intake_partitioned", model=MODEL, temperature=TEMPERATURE, evidence_packet=partition.evidence_packet, potestas_formulation=partition.potestas_formulation)
             return partition
 
         except Exception as e:

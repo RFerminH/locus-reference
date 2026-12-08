@@ -9,6 +9,8 @@ from shared import (
     PotentiaResponse,
     MatchingOutcome,
     MatchingResult,
+    MODEL,
+    TEMPERATURE,
 )
 
 
@@ -377,4 +379,13 @@ def test_components_receive_only_their_information(monkeypatch, tmp_path):
     assert received["get_potentia_response"] == ("Episodic vertigo.", None)
     assert "Meniere disease" not in received["get_potentia_response"]
     assert received["match_formulations"] == ("Meniere disease", "Vestibular migraine", None)
-    
+
+def test_delegated_results_record_model_settings(monkeypatch, tmp_path):
+    outcome, session, calls = run_case(monkeypatch, tmp_path, ["y", "My explanation.", "Keep my formulation."])
+
+    delegated = [event for event in session["events"] if event["category"] == "delegated_result"]
+
+    assert len(delegated) == 4
+    for event in delegated:
+        assert event["data"]["model"] == MODEL
+        assert event["data"]["temperature"] == TEMPERATURE

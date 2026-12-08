@@ -1,6 +1,6 @@
 import time
 from google.genai import types
-from shared import MODEL, EvidentiaryAnalysis
+from shared import MODEL, TEMPERATURE, EvidentiaryAnalysis
 
 
 EVIDENTIARY_SYSTEM_INSTRUCTION = (
@@ -188,7 +188,7 @@ def get_evidentiary_analysis(evidence_packet, potestas_response, potentia_respon
     
     analysis_config = types.GenerateContentConfig(
         system_instruction=EVIDENTIARY_SYSTEM_INSTRUCTION,
-        temperature=0.2,
+        temperature=TEMPERATURE,
         response_mime_type="application/json",
         response_schema=EvidentiaryAnalysis,
         thinking_config=thinking,

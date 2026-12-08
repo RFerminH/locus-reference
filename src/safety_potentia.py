@@ -1,6 +1,6 @@
 import time
 from google.genai import types
-from shared import MODEL, SafetyScreening, SafetyScreeningResult
+from shared import MODEL, TEMPERATURE, SafetyScreening, SafetyScreeningResult
 
 
 def run_safety_screening(evidence_packet, client):
@@ -17,7 +17,7 @@ def run_safety_screening(evidence_packet, client):
             "to the clinician before the ordinary second-opinion flow continues. "
             "Otherwise return none."
         ),
-        temperature=0.2,
+        temperature=TEMPERATURE,
         response_mime_type="application/json",
         response_schema=SafetyScreening,
     )

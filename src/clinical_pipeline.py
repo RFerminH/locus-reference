@@ -7,6 +7,8 @@ from shared import (
     PotestasResponse,
     RationaleStage,
     call_with_standby,
+    MODEL,
+    TEMPERATURE,
 )
 from session_record import record
 from safety_potentia import run_safety_screening
@@ -68,7 +70,7 @@ def run_comparative_analysis(session, case_input, potestas_response, potentia_re
         print("\nCould not complete the comparative analysis.")
         return
 
-    record(session, "delegated_result", "report_obtained", report=evidentiary_analysis.model_dump(mode="json"))
+    record(session, "delegated_result", "report_obtained", model=MODEL, temperature=TEMPERATURE, report=evidentiary_analysis.model_dump(mode="json"))
     print("\nPotentia [Analyst], comparative analysis:")
     print(render_analysis(evidentiary_analysis))
     record(session, "exposure", "report_presented")
@@ -109,7 +111,7 @@ def run_pipeline(case_input, client, session):
         print("Safety check unavailable. Continue with your own clinical judgment.")
         return "failed"
 
-    record(session, "delegated_result", "safety_screened", result=screening.result.value)
+    record(session, "delegated_result", "safety_screened", model=MODEL, temperature=TEMPERATURE, result=screening.result.value)
 
     if screening.result == SafetyScreeningResult.URGENT_RETURN:
         print("\nURGENCY FLAGGED. The second-opinion steps stop here. You decide how to proceed.")
@@ -126,7 +128,7 @@ def run_pipeline(case_input, client, session):
                 record(session, "runtime", "potentia_response_unavailable")
                 print("Potentia is unavailable. Continue with your own clinical judgment.")
             else:
-                record(session, "delegated_result", "potentia_response_obtained", potentia_formulation=potentia_response.potentia_formulation, rationale=potentia_response.rationale, differential=potentia_response.differential)                
+                record(session, "delegated_result", "potentia_response_obtained", model=MODEL, temperature=TEMPERATURE, potentia_formulation=potentia_response.potentia_formulation, rationale=potentia_response.rationale, differential=potentia_response.differential)                
                 show_formulation(session, potentia_response)
                 show_reasoning(session, potentia_response)
 
@@ -155,7 +157,7 @@ def run_pipeline(case_input, client, session):
         print("Potentia is unavailable. Try again later.")
         return "failed"
 
-    record(session, "delegated_result", "potentia_response_obtained", potentia_formulation=potentia_response.potentia_formulation, rationale=potentia_response.rationale, differential=potentia_response.differential)
+    record(session, "delegated_result", "potentia_response_obtained", model=MODEL, temperature=TEMPERATURE, potentia_formulation=potentia_response.potentia_formulation, rationale=potentia_response.rationale, differential=potentia_response.differential)
 
     matching = call_with_standby(match_formulations, case_input.potestas_formulation, potentia_response.potentia_formulation, client)
 
@@ -181,7 +183,7 @@ def run_pipeline(case_input, client, session):
         run_comparative_analysis(session, case_input, potestas_response, potentia_response, client)
         return close_with_determination(session)
 
-    record(session, "delegated_result", "matching_classified", result=matching.result.value)
+    record(session, "delegated_result", "matching_classified", model=MODEL, temperature=TEMPERATURE, result=matching.result.value)
 
     if matching.result == MatchingResult.MATCH:
         show_matching(session, matching)
